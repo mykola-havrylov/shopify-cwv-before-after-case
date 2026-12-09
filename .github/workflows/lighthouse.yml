@@ -2,8 +2,18 @@ name: Lighthouse CI
 
 on:
   pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - 'LICENSE*'
+      - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - 'LICENSE*'
+      - 'THIRD_PARTY_NOTICES.md'
 
 permissions:
   contents: read
