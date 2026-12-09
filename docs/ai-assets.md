@@ -12,3 +12,5 @@ Fernpeak Outfitters is a fictional store, and all of its product photography and
 | Sizes       | Product images 3000×3750 px, slides 3840×2160 px (desktop) and 1800×2250 px (mobile)                                                                                               |
 
 The product video and its poster are not AI-generated; see [`third-party-assets.md`](third-party-assets.md).
+
+The Lighthouse screenshots in [`screenshots/`](screenshots/) include the final page screenshot that Lighthouse stores, which shows an AI-generated hero slide.

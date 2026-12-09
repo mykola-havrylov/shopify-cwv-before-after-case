@@ -70,6 +70,8 @@ Before Lighthouse starts, the script unlocks the storefront, fetches each URL, f
 
 Medians are computed per metric, so the values in `summary.md` can come from different runs; the stored full result is the run with the median score.
 
+`node perf/report-screenshots.mjs` renders the Performance summary of `final-baseline/home-mobile.json` and `final-main/home-mobile.json` with Lighthouse's own report renderer, light theme, to `docs/screenshots/` for the README. It reads the stored results and runs no Lighthouse.
+
 Budgets and failure thresholds: [`budget.md`](budget.md).
 
 ## A/B asymmetry
