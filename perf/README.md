@@ -97,12 +97,12 @@ This is a hypothesis. Only one full result per series is stored, the run with th
 
 ## Lighthouse CI
 
-`.github/workflows/lighthouse.yml` runs on every pull request from this repository and on every push to `main`:
+`.github/workflows/lighthouse.yml` runs on every pull request from this repository and on every push to `main`, except when the change touches only `README.md`, `docs/`, `LICENSE*` and `THIRD_PARTY_NOTICES.md` (`paths-ignore`); `ci.yml` still checks those changes:
 
 1. Shopify's Lighthouse CI action (`shopify/lighthouse-ci-action` v1.4.0, pinned to its commit) authenticates with a Theme Access password (repository secret `SHOP_THEME_TOKEN`), uploads the checked-out theme as a development theme, unlocks the storefront with the password and runs Lighthouse on home, `/products/ridge-22-daypack` and `/collections/backpacks` with `preview_theme_id` and `pb=0`. It uses Lighthouse CI's defaults: 3 runs per URL, mobile. Its own assertion is the performance score of 60 from the failure thresholds; its accessibility assertion is turned off, because the budgets have none. Reports go to Lighthouse CI's temporary public storage.
 2. `perf/ci-budget.mjs` reads the results the action leaves in `.lighthouseci/`, takes the median per page and compares it with every failure threshold of [`budget.md`](budget.md), read from that file, plus the Theme Store average of 60. The table, the Shopify weighted score and the report links are written to the job summary.
 
-The workflow is report-only: `BUDGET_MODE: report` lets the Lighthouse step and the budget step report breaches without failing the job. Setting `BUDGET_MODE: required` in the workflow makes either of them fail the job; the thresholds are the same in both modes, and the job can then be made a required status check in the branch rules.
+The workflow is report-only: `BUDGET_MODE: report` lets the Lighthouse step and the budget step report breaches without failing the job. Setting `BUDGET_MODE: required` in the workflow makes either of them fail the job; the thresholds are the same in both modes, and the job can then be made a required status check in the branch rules. A required check stays pending on a pull request that `paths-ignore` skips, so that filter has to go when the job becomes required.
 
 The repository is checked out into `theme/`: the action writes a CommonJS helper into the workspace root, where this repository's `package.json` (`"type": "module"`) would make Node load it as an ES module.
 

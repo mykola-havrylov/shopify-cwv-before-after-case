@@ -310,7 +310,7 @@
 
 ## 21. Lighthouse CI through Shopify's action, budgets checked from `perf/budget.md`
 
-**Decision.** A workflow runs Shopify's Lighthouse CI action on every pull request from this repository and on every push to `main`. It authenticates with a password from Shopify's Theme Access app, passed through the action's `access_token` input, and measures home, `/products/ridge-22-daypack` and `/collections/backpacks` on a development theme uploaded from the checked-out commit. The action is pinned to the commit of v1.4.0. A second step, `perf/ci-budget.mjs`, takes the medians of the action's results and checks them against every failure threshold in `perf/budget.md`, read from that file, and against the Theme Store average. The workflow is report-only; one variable, `BUDGET_MODE`, switches it to required without changing any threshold.
+**Decision.** A workflow runs Shopify's Lighthouse CI action on every pull request from this repository and on every push to `main`, unless the change touches only `README.md`, `docs/`, `LICENSE*` and `THIRD_PARTY_NOTICES.md`. It authenticates with a password from Shopify's Theme Access app, passed through the action's `access_token` input, and measures home, `/products/ridge-22-daypack` and `/collections/backpacks` on a development theme uploaded from the checked-out commit. The action is pinned to the commit of v1.4.0. A second step, `perf/ci-budget.mjs`, takes the medians of the action's results and checks them against every failure threshold in `perf/budget.md`, read from that file, and against the Theme Store average. The workflow is report-only; one variable, `BUDGET_MODE`, switches it to required without changing any threshold.
 
 **Reasons.**
 
@@ -322,12 +322,14 @@
 - The action leaves its development theme on the store: its cleanup tests a variable the script never sets. Development themes do not count toward the theme limit and Shopify deletes them after seven days of inactivity, so the workflow does not add its own cleanup.
 - The CI numbers come from 3 runs per URL on mobile, Lighthouse CI's defaults, on a GitHub-hosted runner. They guard against regressions; the reported results come from `perf/run.mjs` with 5 runs on mobile and desktop.
 - The workflow stays report-only. The runner's CPU is slower than the machine of the local results: Lighthouse's CPU benchmark index was about 2450 on the runner and about 3600 locally, and the same 4× slowdown is applied to both, so every task is longer on the runner. In the CI run of 2026-11-17 the collection page reached a TBT of 989 ms (median of 3 runs), against 201 ms in the local final benchmark, and it had been 362 and 695 ms in earlier runs of the same pull request. Most long tasks in the runner's report belong to Shopify's platform scripts (the Web Pixels Manager, `shop-js` and the customer account web components) and to parsing the HTML; the theme's own share is the analytics stand-in, 282 ms. A required check would fail on the runner's variance rather than on a change in the theme, and making only the steadier metrics required would change the budget after seeing the results.
+- Changes that touch only `README.md`, `docs/`, the licenses and `THIRD_PARTY_NOTICES.md` cannot change the uploaded theme, so `paths-ignore` skips the workflow for them; a change with at least one other file still runs it. `ci.yml` keeps checking every change. GitHub leaves the checks of a workflow skipped by path filtering pending, so a docs-only pull request would be blocked by a required check; the filter has to go before the job becomes one.
 - Required mode itself is verified locally: `perf/ci-budget.mjs --mode required` on the Lighthouse results of the baseline from the final benchmark reports 11 breaches and exits with code 1.
 
 **Sources (checked 2026-11-16).**
 
 - Shopify Lighthouse CI action, README, `action.yml`, `entrypoint.sh` and `Dockerfile` at v1.4.0: https://github.com/Shopify/lighthouse-ci-action
 - Testing for performance, Lighthouse CI: https://shopify.dev/docs/storefronts/themes/best-practices/performance/testing-for-performance
+- Workflow syntax, `on.<push|pull_request>.paths-ignore` (checked 2026-12-09): https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
 - Shopify CLI for themes, development themes: https://shopify.dev/docs/storefronts/themes/tools/cli
 - Use Shopify CLI in a CI/CD pipeline: https://shopify.dev/docs/storefronts/themes/tools/cli/ci-cd
 - Manage theme access: https://shopify.dev/docs/storefronts/themes/tools/theme-access
