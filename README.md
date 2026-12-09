@@ -21,6 +21,12 @@ Fernpeak Outfitters is a fictional store; its product photography and hero slide
 
 Final benchmark, 2026-11-17, all three themes in one session, 5 runs per page, medians. Mobile is the primary form factor.
 
+| Baseline (mobile, home)                                                                                                                                                               | Main (mobile, home)                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Lighthouse mobile Performance summary of the baseline home page: score 52, FCP 3.1 s, LCP 15.0 s, TBT 350 ms, CLS 0, Speed Index 28.4 s](docs/screenshots/home-mobile-baseline.png) | ![Lighthouse mobile Performance summary of the main home page: score 80, FCP 2.1 s, LCP 4.6 s, TBT 130 ms, CLS 0, Speed Index 2.8 s](docs/screenshots/home-mobile-main.png) |
+
+The screenshots render the stored result of the run with the median performance score ([`final-baseline/home-mobile.json`](perf/results/final-baseline/home-mobile.json), [`final-main/home-mobile.json`](perf/results/final-main/home-mobile.json)) through [`perf/report-screenshots.mjs`](perf/report-screenshots.mjs). The tables report each metric as its own median across the five runs, so single values differ: FCP is 3.1 s in the baseline run and 3.48 s as a median, 2.1 s and 1.88 s on `main`.
+
 | Mobile                 | Dawn stock |  Baseline |     Main |
 | ---------------------- | ---------: | --------: | -------: |
 | Shopify weighted score |       95.4 |      50.7 |     82.0 |
